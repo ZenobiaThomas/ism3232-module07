@@ -114,3 +114,14 @@ def reject_request(db_file, number):
 
 def all_repairs(db_file):
     return query_all(db_file, "SELECT * FROM repairs", ())
+
+
+def reset_database(db_file):
+    """Delete all three tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS parts")
+    conn.execute("DROP TABLE IF EXISTS repairs")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
