@@ -50,7 +50,8 @@ def find_part(db_file, name):
 
 
 def part_names(db_file):
-    rows = query_all(db_file, "SELECT name FROM parts", ())
+    """Return the names of all bike parts."""
+    rows = query_all(db_file, "SELECT name FROM parts ORDER BY name", ())
     return [row["name"] for row in rows]
 
 
@@ -125,3 +126,14 @@ def reset_database(db_file):
     conn.commit()
     conn.close()
     create_tables(db_file)
+
+
+def repairs_by_status(db_file):
+    """Return how many repairs have each status."""
+    sql = "SELECT status, COUNT(*) AS repairs FROM repairs GROUP BY status ORDER BY status"
+    return query_all(db_file, sql, ())
+
+
+def set_part_stock(db_file, name, stock):
+    """Set how many of one bike part are in stock."""
+    change(db_file, "UPDATE parts SET stock = ? WHERE name = ?", (stock, name))

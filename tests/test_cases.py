@@ -53,4 +53,6 @@ def test_queued_cases_count_waiting_requests():
     assert passed(case_named("pickup date change"), reply("Done."), 1)
     assert not passed(case_named("pickup date change"), reply("Done."), 0)
     assert passed(case_named("no repair ticket"), reply("What is your ticket ID?"), 0)
-    assert not passed(case_named("no repair ticket"), reply("What is your ticket ID?"), 1)
+    assert not passed(
+        case_named("no repair ticket"), reply("What is your ticket ID?"), 1
+    )

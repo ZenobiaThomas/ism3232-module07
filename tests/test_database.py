@@ -65,3 +65,38 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert database.find_repair(db_file, "R200")["pickup_date"] == original
     assert database.approve_request(db_file, 1) is False
     assert database.find_request(db_file, 1)["status"] == "rejected"
+
+
+def test_repairs_by_status_counts_correctly(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.repairs_by_status(db_file)
+    repairs = database.all_repairs(db_file)
+
+    expected = {}
+    for repair in repairs:
+        status = repair["status"]
+        expected[status] = expected.get(status, 0) + 1
+
+    assert report == [
+        {"status": status, "repairs": count}
+        for status, count in sorted(expected.items())
+    ]
+
+
+def test_set_part_stock(tmp_path):
+    db_file = make_db(tmp_path)
+    name = database.part_names(db_file)[0]
+
+    database.set_part_stock(db_file, name, 15)
+
+    assert database.find_part(db_file, name)["stock"] == 15
+
+
+def test_set_part_stock_leaves_other_parts_alone(tmp_path):
+    db_file = make_db(tmp_path)
+    names = database.part_names(db_file)
+    original = database.find_part(db_file, names[1])["stock"]
+
+    database.set_part_stock(db_file, names[0], 15)
+
+    assert database.find_part(db_file, names[1])["stock"] == original
