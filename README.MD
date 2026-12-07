@@ -1,6 +1,6 @@
 # Spokewell Bike Repair Support Agent
 
-[![Demo video](https://youtu.be/8kyEozJoAXo)
+[Demo video](https://youtu.be/8kyEozJoAXo)
 
 ## What it does
 Spokewell is a neighborhood bike repair shop. I created a customer support chatbot named Sunny to help customers with common questions. Customers can check their repair status, check if bike parts are in stock, request a new pickup date, and check the status of their requests.
