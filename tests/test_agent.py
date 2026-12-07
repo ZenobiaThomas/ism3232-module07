@@ -7,8 +7,9 @@ from tools import SpokewellTools
 class SilentModel:
     """A model that never has an answer. It stands in for Ollama being switched off."""
 
-    def decide(self, instructions, history, tools):
-        return None
+
+def decide(self, instructions, history, tools):
+    return None
 
 
 def make_bot(tmp_path, model):
